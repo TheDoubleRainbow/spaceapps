@@ -121,7 +121,7 @@ app.listen(process.env.PORT || 3000, function () {
 var TelegramBot = require('node-telegram-bot-api');
 
 // Устанавливаем токен, который выдавал нам бот.
-var token = '765648997:AAE2Wcn8brYcKevs77zxPEUozmhwPCIzaX4';
+var token = process.env.TELEGRAM_BOT_TOKEN;
 // Включить опрос сервера
 var bot = new TelegramBot(token, {polling: true});
 
