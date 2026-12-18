@@ -11,7 +11,7 @@ Vue.use(VueFire)
 
 firebase.initializeApp({
   projectId: 'spaceapps-717b2',
-  apiKey: 'AIzaSyAKILBPMs6LXBN19BpQcC9NVaZkZLtYuiE', 
+  apiKey: process.env.VUE_APP_FIREBASE_API_KEY,
   databaseURL: 'https://spaceapps-717b2.firebaseio.com/',
   authDomain: "spaceapps-717b2.firebaseapp.com",
  })

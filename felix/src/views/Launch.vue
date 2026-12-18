@@ -288,7 +288,7 @@ export default {
           if(this.item.location.pads.length > 0){
             this.location = true;
             let pad = this.item.location.pads[0]
-            fetch(`https://maps.googleapis.com/maps/api/geocode/json?latlng=${pad.latitude},${pad.longitude}&key=AIzaSyB9mTKYAQc3t2Zu8xI8fylHqOp4xSHj_AE`)
+            fetch(`https://maps.googleapis.com/maps/api/geocode/json?latlng=${pad.latitude},${pad.longitude}&key=${encodeURIComponent(process.env.VUE_APP_GOOGLE_MAPS_API_KEY || "")}`)
             .then(res => {
                     return res.json();
                 })

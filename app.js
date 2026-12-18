@@ -4,11 +4,15 @@ var fetch = require('node-fetch');
 
 var admin = require("firebase-admin");
 
-var serviceAccount = require("./spaceapps-717b2-firebase-adminsdk-awch5-bd19764c3a");
+var serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT_JSON
+  ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON)
+  : null;
 
 admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
-  databaseURL: "https://spaceapps-717b2.firebaseio.com"
+  credential: serviceAccount
+    ? admin.credential.cert(serviceAccount)
+    : admin.credential.applicationDefault(),
+  databaseURL: process.env.FIREBASE_DATABASE_URL || "https://spaceapps-717b2.firebaseio.com"
 });
 
 const db = admin.database();
@@ -121,7 +125,7 @@ app.listen(process.env.PORT || 3000, function () {
 var TelegramBot = require('node-telegram-bot-api');
 
 // Устанавливаем токен, который выдавал нам бот.
-var token = '765648997:AAE2Wcn8brYcKevs77zxPEUozmhwPCIzaX4';
+var token = process.env.TELEGRAM_BOT_TOKEN;
 // Включить опрос сервера
 var bot = new TelegramBot(token, {polling: true});
 
